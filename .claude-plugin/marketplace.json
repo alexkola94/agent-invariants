@@ -1,0 +1,11 @@
+{
+  "name": "agent-invariants",
+  "owner": { "name": "alexkola94" },
+  "plugins": [
+    {
+      "name": "invariants",
+      "source": "./",
+      "description": "Human-approved business rules that coding agents must satisfy and cannot quietly change."
+    }
+  ]
+}
