@@ -4,6 +4,10 @@ Business rules that a person approves and a coding agent has to satisfy.
 
 An agent can pass its own tests and still charge a customer twice. This tool keeps a few critical rules next to the code, with property-based tests, and turns the check red if the rules or their tests change without approval.
 
+## Requirements
+
+- Node.js `>= 20`
+
 ## Install
 
 Once per machine, for Claude Code:
@@ -41,6 +45,24 @@ invariants/config.json     the command that runs them
 invariants.lock            hashes of the approved files
 ```
 
+## Repository layout
+
+| Path | Role |
+|---|---|
+| `bin/invariants.mjs` | CLI entrypoint (`init`, `check`, `approve`, `unlock`) |
+| `lib/core.mjs` | Core hashing, lock verification, and project setup logic |
+| `hooks/` | Claude Code PreToolUse edit guard (`guard.mjs`, `hooks.json`) |
+| `skills/invariants/` | Agent skill instructions (`SKILL.md`) |
+| `.claude-plugin/` | Claude Code plugin and marketplace manifests |
+| `examples/` | Example project invariants (`claude-meter`) |
+| `test/` | Node test suite (`cli.test.mjs`) |
+
+## Development and testing
+
+```sh
+npm test
+```
+
 ## Limits
 
 - The lock detects changes. It cannot stop an agent with shell access from rewriting the lock, but that rewrite shows up in the diff.
@@ -48,3 +70,7 @@ invariants.lock            hashes of the approved files
 - It protects only the rules someone wrote down.
 - Property-based tests search many cases. They do not prove a rule for all cases.
 - It is overkill for plain CRUD apps and static sites.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
