@@ -7,5 +7,5 @@
   "bin": { "invariants": "bin/invariants.mjs" },
   "files": ["bin", "lib", "hooks", "skills", ".claude-plugin"],
   "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test \"test/*.test.mjs\"" }
+  "scripts": { "test": "node --test" }
 }
