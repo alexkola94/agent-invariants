@@ -61,6 +61,7 @@ invariants.lock            hashes of the approved files
 
 ```sh
 npm test
+git config core.hooksPath .githooks  # optional: run tests before every push
 ```
 
 ## Limits
