@@ -75,3 +75,5 @@ git config core.hooksPath .githooks  # optional: run tests before every push
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+Also available on Agensi: https://www.agensi.io/skills/agent-invariants
