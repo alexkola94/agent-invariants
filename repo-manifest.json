@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "agent-invariants",
+  "tier": "active",
+  "kind": "cli-tool",
+  "stack": ["node"],
+  "commands": {
+    "check": "npm test"
+  }
+}
